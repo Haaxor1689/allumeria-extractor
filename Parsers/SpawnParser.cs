@@ -1,4 +1,4 @@
-using System.Reflection;
+using Allumeria.Biomes;
 using Allumeria.EntitySystem.Spawning;
 using Allumeria.Items.LootTables;
 
@@ -10,38 +10,57 @@ internal class ExportedSpawnEntry : Dictionary<string, object?>
   {
     this["id"] = id;
 
-    this["entries"] = BuildSpawnEntries(spawn);
+    var entry = ResolveSpawnEntry(spawn);
+    if (entry.Count == 0)
+      this["entries"] = Array.Empty<object>();
+    else
+      foreach (var kvp in entry)
+        this[kvp.Key] = kvp.Value;
   }
 
-  private static object BuildSpawnEntries(SpawnEntry spawn)
+  private static Dictionary<string, object?> ResolveSpawnEntry(SpawnEntry entry)
   {
-    var type = spawn.GetType();
+    var dict = new Dictionary<string, object?>();
 
-    if (spawn is SpawnMonster spawnMonster)
+    if (entry.childEntries.Count == 1)
+      dict = ResolveSpawnEntry(entry.childEntries[0]);
+
+    switch (entry)
     {
-      var result = new Dictionary<string, object?>();
-
-      if (Reflection.GetPrivate<Type>(spawnMonster, "entityType", out var entityType))
-        result["monster"] = entityType.Name;
-
-      if (Reflection.GetPrivate<LootDescription>(spawnMonster, "overrideLoot", out var lootDescription))
+      case SpawnMonster spawnMonster:
       {
-        if (Reflection.GetPrivate<string>(lootDescription, "strID", out var lootStrId))
-          result["loot"] = lootStrId;
-      }
+        if (Reflection.GetPrivate<Type>(spawnMonster, "entityType", out var entityType))
+          dict["entity"] = entityType.Name;
 
-      return result;
+        if (Reflection.GetPrivate<LootDescription>(spawnMonster, "overrideLoot", out var lootDescription))
+          if (Reflection.GetPrivate<string>(lootDescription, "strID", out var lootStrId))
+            dict["loot"] = lootStrId;
+
+        break;
+      }
+      case SpawnCheckBiome checkBiome:
+      {
+        if (!Reflection.GetPrivate<WorldBiome>(checkBiome, "checkBiome", out var biome))
+          throw new InvalidOperationException("Could not read the biome from SpawnCheckBiome.");
+
+        dict["biome"] = biome.stringID;
+        break;
+      }
+      case SpawnChoose:
+      case SpawnWeightedChoose:
+      {
+        dict["oneOf"] = true;
+        break;
+      }
     }
 
-    var childEntries = spawn.childEntries.Select(BuildSpawnEntries).ToList();
-    if (childEntries.Count == 1)
-      return childEntries[0];
+    if (entry.weight != 1)
+      dict["weight"] = entry.weight;
 
-    // TODO: Handle SpawnChoose and other spawn types if needed
-    // if (spawn is SpawnChoose spawnChoose)
-    //   return new { oneOf = childEntries };
-    // else
-    return childEntries;
+    if (entry.childEntries.Count > 1)
+      dict["entries"] = entry.childEntries.Select(ResolveSpawnEntry).ToList();
+
+    return dict;
   }
 }
 

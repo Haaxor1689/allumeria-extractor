@@ -52,11 +52,7 @@ internal class BlockEntry : Dictionary<string, object?>
       this["textures"] = block
         .textureStrings.Select(t =>
         {
-          if (
-            (Class == "ToggleLamp" && Id != "logic_pixel")
-            || Class == "Pumpkin"
-            || Id == "sand_dungeon_spawner"
-          )
+          if ((Class == "ToggleLamp" && Id != "logic_pixel") || Class == "Pumpkin" || Id == "sand_dungeon_spawner")
           {
             if (t.EndsWith("_off"))
               return null;
@@ -71,6 +67,9 @@ internal class BlockEntry : Dictionary<string, object?>
         })
         .Where(t => t != null)
         .ToArray();
+
+    if (block.mapColourEstimate[0] != 255 || block.mapColourEstimate[1] != 0 || block.mapColourEstimate[2] != 255)
+      this["mapColour"] = block.mapColourEstimate.Select(b => (int)b).ToArray()[0..3];
 
     if (block is BlockCraftingStation blockCraftingStation)
       this["craftingStation"] = blockCraftingStation.craftingStation.strID;

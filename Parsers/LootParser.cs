@@ -92,7 +92,7 @@ internal class LootDescriptionEntry : Dictionary<string, object?>
     }
 
     if (entry.childEntries.Count > 1)
-      dict["entries"] = entry.childEntries.Select(e => ResolveLootEntry(e)).ToList();
+      dict["entries"] = entry.childEntries.Select(ResolveLootEntry).ToList();
 
     return dict;
   }
