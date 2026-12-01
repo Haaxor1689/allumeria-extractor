@@ -169,9 +169,6 @@ internal static class ItemParser
 
   public static Dictionary<Item, ItemEntry> Parse()
   {
-    Item.AssignPropertiesToBlocks();
-    Item.AssignCategories();
-
     var items = Item
       .items.Where(item =>
         item != null

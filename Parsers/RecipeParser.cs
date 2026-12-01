@@ -37,8 +37,6 @@ internal static class RecipeParser
 
   public static Dictionary<CraftingRecipe, CraftingRecipeEntry> Parse()
   {
-    CraftingRecipe.InitCraftingRecipes();
-
     var recipes = CraftingRecipe.recipes.Where(r => r != null);
 
     foreach (var recipe in recipes)

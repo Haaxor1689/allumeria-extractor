@@ -70,8 +70,6 @@ internal static class SpawnParser
 
   public static Dictionary<SpawnEntry, ExportedSpawnEntry> Parse()
   {
-    SpawnDefinition.InitSpawnDefinitions();
-
     var spawnMap = Reflection.BuildStaticInstanceNameMap<SpawnEntry, SpawnDefinition>();
 
     foreach (var (entry, id) in spawnMap)

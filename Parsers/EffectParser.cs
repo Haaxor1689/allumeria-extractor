@@ -40,7 +40,7 @@ internal static class EffectParser
 
   public static Dictionary<Effect, EffectEntry> Parse()
   {
-    var effects = Allumeria.EntitySystem.Effects.Effect.effects.Where(e => e != null).ToList();
+    var effects = Effect.effects.Where(e => e != null).ToList();
 
     foreach (var effect in effects)
       entries[effect] = new EffectEntry(effect);

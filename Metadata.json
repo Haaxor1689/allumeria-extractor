@@ -1,0 +1,27 @@
+{
+  "$schema": "https://codeberg.org/ignitron/ignitron/raw/branch/master/Metadata.schema.json",
+  "schema_version": 2,
+  "assembly_relative_path": "exporter_mod.dll",
+  "id": "exporter",
+  "display_name": "Exporter",
+  "description": "Exports Allumeria game data and assets.",
+  "contributors": [
+    {
+      "name": "haaxor1689",
+      "role": "author"
+    }
+  ],
+  "version": "0.1.0",
+  "dependencies": [
+    {
+      "id": "allumeria",
+      "version": ">=0.16.6"
+    },
+    {
+      "id": "ignitron",
+      "version": "0.8.*"
+    }
+  ],
+  "environment": "client",
+  "entrypoints": ["Exporter.Mod"]
+}

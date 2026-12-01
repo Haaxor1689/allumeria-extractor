@@ -535,8 +535,6 @@ internal static class EntityParser
 
   public static Dictionary<Type, EntityEntry> Parse()
   {
-    Entity.RegisterEntities();
-
     foreach (var (entity, _) in Entity.entityToID)
       entries[entity] = new EntityEntry(entity);
 

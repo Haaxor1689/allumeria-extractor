@@ -1,49 +1,26 @@
 # Allumeria Exporter
 
-Allumeria Exporter is a .NET CLI tool that reads game data and assets from the Allumeria install, then writes structured JSON and WEBP assets for downstream use.
+Allumeria Exporter is an Allumeria mod that exports the game data as structured JSON and WEBP assets for downstream use.
 
 The exported data and assets are used by the Next.js Allumeria DB site: [Haaxor1689/allumeria-db](https://github.com/Haaxor1689/allumeria-db).
-
-You can find the game on [Steam](https://store.steampowered.com/app/3516590/Allumeria/) or check out [the official website](https://allumeria.com/) for more links.
-
-## Prerequisites
-
-- .NET 8 SDK
-- Allumeria game assets
 
 ## Run the exporter
 
 Run from the repository root:
 
 ```powershell
-dotnet run
+./Run.ps1
 ```
 
-## CLI arguments
+This will export the game data into the default `export/data` and `export/assets` directories inside the game directory.
 
-- `--out-assets`, `-oa`
-	- Output directory for exported WEBP assets.
-	- Default: `<current working directory>/export/assets`
-- `--out-data`, `-od`
-	- Output directory for exported JSON data.
-	- Default: `<current working directory>/export/data`
-
-## Environment variable
-
-- `ALLUMERIA_INSTALL_DIR`
-	- Optional path to the Allumeria install directory.
-	- If not set, the exporter falls back to the default Steam install directory:
-	  `C:\Program Files (x86)\Steam\steamapps\common\Allumeria Demo`
-
-Example:
+You can override these defaults using the `--out-data` and `--out-assets` command-line arguments or the `EXPORTER_DATA_PATH` and `EXPORTER_ASSETS_PATH` environment variables.
 
 ```powershell
-dotnet run -- --out-data C:\Projects\_Allumeria\allumeria-db\src\data --out-assets C:\Projects\_Allumeria\allumeria-db\public\assets
+./Run.ps1 --out-data C:\Projects\_Allumeria\allumeria-db\src\data --out-assets C:\Projects\_Allumeria\allumeria-db\public\assets
 ```
 
 ## Outputs
-
-The exporter writes files to the selected `--out-data` and `--out-assets` directories.
 
 Data files (in your `--out-data` directory):
 
@@ -72,3 +49,10 @@ Asset outputs (under your `--out-assets` directory):
 - `models/*/` (copied model JSON organized by model id prefix)
 - `textures/*/` (converted textures to WEBP)
 - `ui/` (UI atlas slices, WEBP)
+
+## TODO
+
+- refactor asset exporting to use in-game textures and translations
+- rename all existing exported files to match the game naming conventions
+- refactor export shape to match the datapacks mod
+- implement exporting for Atmosphere, WorldBiome, BlockEntity, Fluid, StructureBuilder, PlayerPermission, InputChannel, ItemCategory, IPacket, ParticleBehaviour, SettingsCategory, SettingsEntry, Achievement, GuideTask, FishBehaviour
