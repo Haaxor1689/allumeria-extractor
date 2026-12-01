@@ -282,7 +282,7 @@ public sealed class Mod : IModEntrypoint
     var summary = new
     {
       generatedAtUtc = DateTimeOffset.UtcNow,
-      gameVersion = Allumeria.Game.FULL_VERSION,
+      gameVersion = Game.FULL_VERSION.Split('/')[0], // Remove ignitron version suffix
       itemCount = items.Count,
       catalogueCount = catalogues.Count,
       recipeCount = recipes.Count,
