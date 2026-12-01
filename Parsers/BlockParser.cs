@@ -39,9 +39,6 @@ internal class BlockEntry : Dictionary<string, object?>
         if (block.canBeFelled)
             this["canBeFelled"] = true;
 
-        if (block.hasSpecialPaintTexture)
-            this["hasPaintedTexture"] = true;
-
         if (block.hideFromBuildMenu)
             this["hidden"] = true;
 
@@ -75,6 +72,9 @@ internal class BlockEntry : Dictionary<string, object?>
                 })
                 .Where(t => t != null)
                 .ToArray();
+
+        if (block.hasSpecialPaintTexture)
+            this["paintedTextures"] = block.paintedTextureStrings;
 
         if (block is BlockCraftingStation blockCraftingStation)
             this["craftingStation"] = blockCraftingStation.craftingStation.strID;
