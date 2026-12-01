@@ -98,7 +98,7 @@ internal class LootDescriptionEntry : Dictionary<string, object?>
   }
 }
 
-internal static class LootParser
+internal static class LootDescriptionParser
 {
   public static Dictionary<LootDescription, LootDescriptionEntry> entries = [];
 

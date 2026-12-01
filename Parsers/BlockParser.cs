@@ -24,7 +24,7 @@ internal class BlockEntry : Dictionary<string, object?>
 
     if (block.spawnEntry != null)
     {
-      SpawnParser.entries.TryGetValue(block.spawnEntry, out var spawnEntry);
+      SpawnEntryParser.entries.TryGetValue(block.spawnEntry, out var spawnEntry);
       if (spawnEntry != null)
         this["spawn"] = spawnEntry.Id;
     }
@@ -87,13 +87,13 @@ internal class BlockEntry : Dictionary<string, object?>
 
     if (block.customLoot != null)
     {
-      LootParser.entries.TryGetValue(block.customLoot, out var lootEntry);
+      LootDescriptionParser.entries.TryGetValue(block.customLoot, out var lootEntry);
       if (lootEntry != null)
         this["loot"] = lootEntry.Id;
     }
     else if (block.dropItem.strID != block.strID)
     {
-      var lootEntry = LootParser.entries.Values.FirstOrDefault(entry => entry.Id == block.dropItem.strID);
+      var lootEntry = LootDescriptionParser.entries.Values.FirstOrDefault(entry => entry.Id == block.dropItem.strID);
       if (lootEntry != null)
         this["loot"] = lootEntry.Id;
     }
@@ -123,7 +123,7 @@ internal class BlockEntry : Dictionary<string, object?>
 
       if (blockCrop.harvestLoot != null)
       {
-        LootParser.entries.TryGetValue(blockCrop.harvestLoot, out var lootEntry);
+        LootDescriptionParser.entries.TryGetValue(blockCrop.harvestLoot, out var lootEntry);
         if (lootEntry != null)
           this["harvestLoot"] = lootEntry.Id;
       }

@@ -280,7 +280,7 @@ internal class StructureEntry : Dictionary<string, object?>
   private sealed record IlInstruction(int Offset, OpCode OpCode, object? Operand);
 }
 
-internal static class StructureParser
+internal static class StructureBuilderParser
 {
   public static Dictionary<StructureBuilder, StructureEntry> entries = [];
 

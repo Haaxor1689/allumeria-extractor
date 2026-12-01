@@ -64,7 +64,7 @@ internal class ExportedSpawnEntry : Dictionary<string, object?>
   }
 }
 
-internal static class SpawnParser
+internal static class SpawnEntryParser
 {
   public static Dictionary<SpawnEntry, ExportedSpawnEntry> entries = [];
 

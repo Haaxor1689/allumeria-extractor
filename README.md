@@ -29,16 +29,18 @@ Data files (in your `--out-data` directory):
 - `block_materials.json`
 - `block_models.json`
 - `blocks.json`
+- `crafting_recipes.json`
 - `catalogues.json`
+- `comfort_requirements.json`
 - `effects.json`
 - `entities.json`
 - `item_tags.json`
 - `items.json`
-- `loot.json`
+- `loot_descriptions.json`
+- `npc_data.json`
 - `recipe_aliases.json`
-- `recipes.json`
-- `spawn.json`
-- `structures.json`
+- `spawn_entries.json`
+- `structure_builders.json`
 - `summary.json`
 - `translations.json`
 
@@ -55,6 +57,5 @@ Asset outputs (under your `--out-assets` directory):
 ## TODO
 
 - refactor asset exporting to use in-game textures and translations
-- rename all existing exported files to match the game naming conventions
 - refactor export shape to match the datapacks mod
 - implement exporting for Atmosphere, WorldBiome, BlockEntity, Fluid, StructureBuilder, PlayerPermission, InputChannel, ItemCategory, IPacket, ParticleBehaviour, SettingsCategory, SettingsEntry, Achievement, GuideTask, FishBehaviour

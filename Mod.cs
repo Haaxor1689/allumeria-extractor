@@ -46,9 +46,9 @@ public sealed class Mod : IModEntrypoint
       () => CatalogueParser.Parse(),
       result => $"{result.Count} records"
     );
-    var recipes = ExporterUtils.RunWithProgress(
-      "Parsing recipes",
-      () => RecipeParser.Parse(),
+    var craftingRecipes = ExporterUtils.RunWithProgress(
+      "Parsing crafting recipes",
+      () => CraftingRecipeParser.Parse(),
       result => $"{result.Count} records"
     );
     var recipeAliases = ExporterUtils.RunWithProgress(
@@ -61,14 +61,14 @@ public sealed class Mod : IModEntrypoint
       () => EntityParser.Parse(),
       result => $"{result.Count} records"
     );
-    var loots = ExporterUtils.RunWithProgress(
-      "Parsing loot tables",
-      () => LootParser.Parse(),
+    var lootDescriptions = ExporterUtils.RunWithProgress(
+      "Parsing loot descriptions",
+      () => LootDescriptionParser.Parse(),
       result => $"{result.Count} records"
     );
-    var spawns = ExporterUtils.RunWithProgress(
-      "Parsing spawns",
-      () => SpawnParser.Parse(),
+    var spawnEntries = ExporterUtils.RunWithProgress(
+      "Parsing spawn entries",
+      () => SpawnEntryParser.Parse(),
       result => $"{result.Count} records"
     );
     var effects = ExporterUtils.RunWithProgress(
@@ -86,9 +86,9 @@ public sealed class Mod : IModEntrypoint
       () => BlockMaterialParser.Parse(),
       result => $"{result.Count} records"
     );
-    var structures = ExporterUtils.RunWithProgress(
-      "Parsing structures",
-      () => StructureParser.Parse(),
+    var structureBuilders = ExporterUtils.RunWithProgress(
+      "Parsing structure builders",
+      () => StructureBuilderParser.Parse(),
       result => $"{result.Count} records"
     );
     var blockModels = ExporterUtils.RunWithProgress(
@@ -285,16 +285,16 @@ public sealed class Mod : IModEntrypoint
       gameVersion = Game.FULL_VERSION.Split('/')[0], // Remove ignitron version suffix
       itemCount = items.Count,
       catalogueCount = catalogues.Count,
-      recipeCount = recipes.Count,
+      craftingRecipeCount = craftingRecipes.Count,
       recipeAliasCount = recipeAliases.Count,
       blockCount = blocks.Count,
       entityCount = entities.Count,
-      lootCount = loots.Count,
-      spawnCount = spawns.Count,
+      lootDescriptionCount = lootDescriptions.Count,
+      spawnEntryCount = spawnEntries.Count,
       effectCount = effects.Count,
       itemTagCount = itemTags.Count,
       blockMaterialCount = blockMaterials.Count,
-      structureCount = structures.Count,
+      structureBuilderCount = structureBuilders.Count,
       blockModelCount = blockModels.Count,
       comfortRequirementCount = comfortRequirements.Count,
       npcDataCount = npcData.Count,
@@ -323,8 +323,8 @@ public sealed class Mod : IModEntrypoint
       () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "items.json"), items.Values)
     );
     ExporterUtils.RunActionWithProgress(
-      "Writing recipes.json",
-      () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "recipes.json"), recipes.Values)
+      "Writing crafting_recipes.json",
+      () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "crafting_recipes.json"), craftingRecipes.Values)
     );
     ExporterUtils.RunActionWithProgress(
       "Writing catalogues.json",
@@ -343,12 +343,12 @@ public sealed class Mod : IModEntrypoint
       () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "entities.json"), entities.Values)
     );
     ExporterUtils.RunActionWithProgress(
-      "Writing loot.json",
-      () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "loot.json"), loots.Values)
+      "Writing loot_descriptions.json",
+      () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "loot_descriptions.json"), lootDescriptions.Values)
     );
     ExporterUtils.RunActionWithProgress(
-      "Writing spawn.json",
-      () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "spawn.json"), spawns.Values)
+      "Writing spawn_entries.json",
+      () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "spawn_entries.json"), spawnEntries.Values)
     );
     ExporterUtils.RunActionWithProgress(
       "Writing effects.json",
@@ -363,8 +363,8 @@ public sealed class Mod : IModEntrypoint
       () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "block_materials.json"), blockMaterials.Values)
     );
     ExporterUtils.RunActionWithProgress(
-      "Writing structures.json",
-      () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "structures.json"), structures.Values)
+      "Writing structure_builders.json",
+      () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "structure_builders.json"), structureBuilders.Values)
     );
     ExporterUtils.RunActionWithProgress(
       "Writing block_models.json",
@@ -388,7 +388,7 @@ public sealed class Mod : IModEntrypoint
 
     Log($"Export complete. Wrote JSON files to: {outputDataRoot}");
     Log(
-      $"Items: {items.Count}, Catalogues: {catalogues.Count}, Recipes: {recipes.Count}, RecipeAliases: {recipeAliases.Count}, Blocks: {blocks.Count}, Entities: {entities.Count}, Loot: {loots.Count}, Spawns: {spawns.Count}, Effects: {effects.Count}, ItemTags: {itemTags.Count}, BlockMaterials: {blockMaterials.Count}, Structures: {structures.Count}, BlockModels: {blockModels.Count} ComfortRequirements: {comfortRequirements.Count}, NPCData: {npcData.Count}"
+      $"Items: {items.Count}, Catalogues: {catalogues.Count}, CraftingRecipes: {craftingRecipes.Count}, RecipeAliases: {recipeAliases.Count}, Blocks: {blocks.Count}, Entities: {entities.Count}, LootDescriptions: {lootDescriptions.Count}, SpawnEntries: {spawnEntries.Count}, Effects: {effects.Count}, ItemTags: {itemTags.Count}, BlockMaterials: {blockMaterials.Count}, StructureBuilders: {structureBuilders.Count}, BlockModels: {blockModels.Count} ComfortRequirements: {comfortRequirements.Count}, NPCData: {npcData.Count}"
     );
     Log($"Converted item textures to WEBP: {copiedItemTextures}");
     Log($"Converted block textures to WEBP: {copiedBlockTextures}");

@@ -31,7 +31,7 @@ internal class CraftingRecipeEntry : Dictionary<string, object?>
   }
 }
 
-internal static class RecipeParser
+internal static class CraftingRecipeParser
 {
   public static Dictionary<CraftingRecipe, CraftingRecipeEntry> entries = [];
 
