@@ -1,5 +1,7 @@
 # Allumeria Exporter
 
+> **WARNING!** This mod is not intended to be used as part of the game itself, but rather as a tool for extracting and exporting game data and assets. It will slow down the game startup and may cause unexpected issues. Do not include it in your regular game setup.
+
 Allumeria Exporter is an Allumeria mod that exports the game data as structured JSON and WEBP assets for downstream use.
 
 The exported data and assets are used by the Next.js Allumeria DB site: [Haaxor1689/allumeria-db](https://github.com/Haaxor1689/allumeria-db).
