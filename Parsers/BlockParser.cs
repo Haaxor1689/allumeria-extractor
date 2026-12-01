@@ -39,6 +39,9 @@ internal class BlockEntry : Dictionary<string, object?>
         if (block.canBeFelled)
             this["canBeFelled"] = true;
 
+        if (block.hasSpecialPaintTexture)
+            this["hasPaintedTexture"] = true;
+
         if (block.hideFromBuildMenu)
             this["hidden"] = true;
 
