@@ -28,30 +28,38 @@ internal class ExportedSpawnEntry : Dictionary<string, object?>
         switch (entry)
         {
             case SpawnMonster spawnMonster:
-                {
-                    if (Reflection.GetPrivate<Type>(spawnMonster, "entityType", out var entityType))
-                        dict["entity"] = entityType.Name;
+            {
+                if (Reflection.GetPrivate<Type>(spawnMonster, "entityType", out var entityType))
+                    dict["entity"] = entityType.Name;
 
-                    if (Reflection.GetPrivate<LootDescription>(spawnMonster, "overrideLoot", out var lootDescription))
-                        if (Reflection.GetPrivate<string>(lootDescription, "strID", out var lootStrId))
-                            dict["loot"] = lootStrId;
+                if (
+                    Reflection.GetPrivate<LootDescription>(
+                        spawnMonster,
+                        "overrideLoot",
+                        out var lootDescription
+                    )
+                )
+                    if (Reflection.GetPrivate<string>(lootDescription, "strID", out var lootStrId))
+                        dict["loot"] = lootStrId;
 
-                    break;
-                }
+                break;
+            }
             case SpawnCheckBiome checkBiome:
-                {
-                    if (!Reflection.GetPrivate<WorldBiome>(checkBiome, "checkBiome", out var biome))
-                        throw new InvalidOperationException("Could not read the biome from SpawnCheckBiome.");
+            {
+                if (!Reflection.GetPrivate<WorldBiome>(checkBiome, "checkBiome", out var biome))
+                    throw new InvalidOperationException(
+                        "Could not read the biome from SpawnCheckBiome."
+                    );
 
-                    dict["biome"] = biome.stringID;
-                    break;
-                }
+                dict["biome"] = biome.stringID;
+                break;
+            }
             case SpawnChoose:
             case SpawnWeightedChoose:
-                {
-                    dict["oneOf"] = true;
-                    break;
-                }
+            {
+                dict["oneOf"] = true;
+                break;
+            }
         }
 
         if (entry.weight != 1)

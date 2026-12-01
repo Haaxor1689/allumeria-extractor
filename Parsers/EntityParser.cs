@@ -9,10 +9,13 @@ using OpenTK.Mathematics;
 
 internal class EntityEntry : Dictionary<string, object?>
 {
-    public string? Model => this.TryGetValue("model", out var modelObj) && modelObj is string model ? model : null;
+    public string? Model =>
+        this.TryGetValue("model", out var modelObj) && modelObj is string model ? model : null;
 
     public string? Texture =>
-      this.TryGetValue("texture", out var textureObj) && textureObj is string texture ? texture : null;
+        this.TryGetValue("texture", out var textureObj) && textureObj is string texture
+            ? texture
+            : null;
 
     public EntityEntry(Type entity)
     {
@@ -71,7 +74,9 @@ internal class EntityEntry : Dictionary<string, object?>
 
         foreach (var type in chain)
         {
-            var constructors = type.GetConstructors(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+            var constructors = type.GetConstructors(
+                BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance
+            );
 
             // Prefer the same constructor shape we previously used for runtime instantiation.
             var preferred = constructors.FirstOrDefault(c =>
@@ -83,16 +88,16 @@ internal class EntityEntry : Dictionary<string, object?>
             if (preferred != null)
             {
                 ApplyLivingAssignmentsFromConstructor(
-                  preferred,
-                  ref walkSpeed,
-                  ref health,
-                  ref defence,
-                  ref baseDamage,
-                  ref minCoinDrop,
-                  ref maxCoinDrop,
-                  ref canSpawnInSunlight,
-                  ref flying,
-                  ref loot
+                    preferred,
+                    ref walkSpeed,
+                    ref health,
+                    ref defence,
+                    ref baseDamage,
+                    ref minCoinDrop,
+                    ref maxCoinDrop,
+                    ref canSpawnInSunlight,
+                    ref flying,
+                    ref loot
                 );
                 continue;
             }
@@ -125,16 +130,16 @@ internal class EntityEntry : Dictionary<string, object?>
     }
 
     private static void ApplyLivingAssignmentsFromConstructor(
-      ConstructorInfo ctor,
-      ref float walkSpeed,
-      ref int health,
-      ref int defence,
-      ref int baseDamage,
-      ref int minCoinDrop,
-      ref int maxCoinDrop,
-      ref bool canSpawnInSunlight,
-      ref bool flying,
-      ref string? loot
+        ConstructorInfo ctor,
+        ref float walkSpeed,
+        ref int health,
+        ref int defence,
+        ref int baseDamage,
+        ref int minCoinDrop,
+        ref int maxCoinDrop,
+        ref bool canSpawnInSunlight,
+        ref bool flying,
+        ref string? loot
     )
     {
         var body = ctor.GetMethodBody();
@@ -160,9 +165,9 @@ internal class EntityEntry : Dictionary<string, object?>
                 stack.Push(IlStackValue.This);
             }
             else if (
-              op.Value == OpCodes.Ldarg_1.Value
-              || op.Value == OpCodes.Ldarg_2.Value
-              || op.Value == OpCodes.Ldarg_3.Value
+                op.Value == OpCodes.Ldarg_1.Value
+                || op.Value == OpCodes.Ldarg_2.Value
+                || op.Value == OpCodes.Ldarg_3.Value
             )
             {
                 stack.Push(IlStackValue.Unknown);
@@ -358,7 +363,9 @@ internal class EntityEntry : Dictionary<string, object?>
                 }
 
                 var typeName = field.DeclaringType?.Name ?? string.Empty;
-                var path = string.IsNullOrWhiteSpace(typeName) ? field.Name : $"{typeName}.{field.Name}";
+                var path = string.IsNullOrWhiteSpace(typeName)
+                    ? field.Name
+                    : $"{typeName}.{field.Name}";
                 stack.Push(IlStackValue.Unknown.WithPath(path));
             }
             else if (op.Value == OpCodes.Stfld.Value)
@@ -409,13 +416,15 @@ internal class EntityEntry : Dictionary<string, object?>
                     }
                     else if (field.Name == "loot" && !string.IsNullOrWhiteSpace(value.Path))
                     {
-                        loot = value.Path.Contains('.') ? value.Path[(value.Path.LastIndexOf('.') + 1)..] : value.Path;
+                        loot = value.Path.Contains('.')
+                            ? value.Path[(value.Path.LastIndexOf('.') + 1)..]
+                            : value.Path;
                     }
                 }
                 else if (
-                  owner.HasPath("health")
-                  || owner.HasPath("this.health")
-                  || owner.Path?.EndsWith(".health", StringComparison.Ordinal) == true
+                    owner.HasPath("health")
+                    || owner.HasPath("this.health")
+                    || owner.Path?.EndsWith(".health", StringComparison.Ordinal) == true
                 )
                 {
                     if (field.Name == "maxHealth" && value.IntValue.HasValue)
@@ -424,9 +433,12 @@ internal class EntityEntry : Dictionary<string, object?>
                         defence = value.IntValue.Value;
                 }
                 else if (
-                  (owner.HasPath("phys") || owner.Path?.EndsWith(".phys", StringComparison.Ordinal) == true)
-                  && field.Name == "gravity"
-                  && value.HasPath("Vector3.Zero")
+                    (
+                        owner.HasPath("phys")
+                        || owner.Path?.EndsWith(".phys", StringComparison.Ordinal) == true
+                    )
+                    && field.Name == "gravity"
+                    && value.HasPath("Vector3.Zero")
                 )
                 {
                     flying = true;
@@ -479,11 +491,11 @@ internal class EntityEntry : Dictionary<string, object?>
                 position += 8;
                 return;
             case OperandType.InlineSwitch:
-                {
-                    var cases = BitConverter.ToInt32(il, position);
-                    position += 4 + (cases * 4);
-                    return;
-                }
+            {
+                var cases = BitConverter.ToInt32(il, position);
+                position += 4 + (cases * 4);
+                return;
+            }
             default:
                 return;
         }

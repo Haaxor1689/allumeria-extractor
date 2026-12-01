@@ -4,12 +4,16 @@ using System.Text.Json;
 
 internal static class ExporterUtils
 {
-    private static JsonSerializerOptions jsonOptions = new JsonSerializerOptions
+    private static readonly JsonSerializerOptions jsonOptions = new()
     {
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
     };
 
-    public static void NormalizeMissingSprites(IEnumerable<object> entries, string sourceDirectory, string fallbackSprite)
+    public static void NormalizeMissingSprites(
+        IEnumerable<object> entries,
+        string sourceDirectory,
+        string fallbackSprite
+    )
     {
         if (!Directory.Exists(sourceDirectory))
             return;
@@ -29,7 +33,11 @@ internal static class ExporterUtils
         }
     }
 
-    public static T RunWithProgress<T>(string label, Func<T> action, Func<T, string>? resultSummary = null)
+    public static T RunWithProgress<T>(
+        string label,
+        Func<T> action,
+        Func<T, string>? resultSummary = null
+    )
     {
         var stopwatch = Stopwatch.StartNew();
         var result = action();

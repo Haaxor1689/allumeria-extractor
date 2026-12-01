@@ -11,8 +11,8 @@ internal class EffectEntry : Dictionary<string, object?>
     public EffectEntry(Effect effect)
     {
         var additionalFields = Reflection.GetFieldsAsDict(
-          effect,
-          ["strID", "intID", "textureX", "textureY", "type", "translatedName"]
+            effect,
+            ["strID", "intID", "textureX", "textureY", "type", "translatedName"]
         );
 
         this["id"] = effect.strID;

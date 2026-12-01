@@ -64,7 +64,10 @@ internal static class ComfortRequirementParser
 
     public static Dictionary<List<ComfortRequirement>, ComfortRequirementList> Parse()
     {
-        var requirementMap = Reflection.BuildStaticInstanceNameMap<List<ComfortRequirement>, ComfortCalculator>();
+        var requirementMap = Reflection.BuildStaticInstanceNameMap<
+            List<ComfortRequirement>,
+            ComfortCalculator
+        >();
 
         foreach (var (requirements, id) in requirementMap)
             entries[requirements] = new ComfortRequirementList(requirements, id);

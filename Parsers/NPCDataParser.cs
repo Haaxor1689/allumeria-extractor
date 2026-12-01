@@ -12,7 +12,10 @@ internal class NPCDataEntry : Dictionary<string, object?>
         if (catalogueEntry != null)
             this["catalogue"] = catalogueEntry.Id;
 
-        ComfortRequirementParser.entries.TryGetValue(entry.comfortRequirements, out var comfortEntry);
+        ComfortRequirementParser.entries.TryGetValue(
+            entry.comfortRequirements,
+            out var comfortEntry
+        );
         if (comfortEntry != null)
             this["comfortRequirements"] = comfortEntry.Id;
     }

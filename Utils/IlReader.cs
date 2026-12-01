@@ -36,117 +36,122 @@ internal static class IlReader
         return MultiByteOpCodes[second];
     }
 
-    private static object? ReadOperand(MethodBase method, OpCode opcode, byte[] ilBytes, ref int offset)
+    private static object? ReadOperand(
+        MethodBase method,
+        OpCode opcode,
+        byte[] ilBytes,
+        ref int offset
+    )
     {
         switch (opcode.OperandType)
         {
             case OperandType.InlineNone:
                 return null;
             case OperandType.ShortInlineBrTarget:
-                {
-                    var delta = (sbyte)ilBytes[offset++];
-                    return offset + delta;
-                }
+            {
+                var delta = (sbyte)ilBytes[offset++];
+                return offset + delta;
+            }
             case OperandType.InlineBrTarget:
-                {
-                    var delta = BitConverter.ToInt32(ilBytes, offset);
-                    offset += 4;
-                    return offset + delta;
-                }
+            {
+                var delta = BitConverter.ToInt32(ilBytes, offset);
+                offset += 4;
+                return offset + delta;
+            }
             case OperandType.ShortInlineI:
                 return (sbyte)ilBytes[offset++];
             case OperandType.InlineI:
-                {
-                    var value = BitConverter.ToInt32(ilBytes, offset);
-                    offset += 4;
-                    return value;
-                }
+            {
+                var value = BitConverter.ToInt32(ilBytes, offset);
+                offset += 4;
+                return value;
+            }
             case OperandType.InlineI8:
-                {
-                    var value = BitConverter.ToInt64(ilBytes, offset);
-                    offset += 8;
-                    return value;
-                }
+            {
+                var value = BitConverter.ToInt64(ilBytes, offset);
+                offset += 8;
+                return value;
+            }
             case OperandType.ShortInlineR:
-                {
-                    var value = BitConverter.ToSingle(ilBytes, offset);
-                    offset += 4;
-                    return value;
-                }
+            {
+                var value = BitConverter.ToSingle(ilBytes, offset);
+                offset += 4;
+                return value;
+            }
             case OperandType.InlineR:
-                {
-                    var value = BitConverter.ToDouble(ilBytes, offset);
-                    offset += 8;
-                    return value;
-                }
+            {
+                var value = BitConverter.ToDouble(ilBytes, offset);
+                offset += 8;
+                return value;
+            }
             case OperandType.ShortInlineVar:
                 return ilBytes[offset++];
             case OperandType.InlineVar:
-                {
-                    var value = BitConverter.ToUInt16(ilBytes, offset);
-                    offset += 2;
-                    return value;
-                }
+            {
+                var value = BitConverter.ToUInt16(ilBytes, offset);
+                offset += 2;
+                return value;
+            }
             case OperandType.InlineSwitch:
+            {
+                var caseCount = BitConverter.ToInt32(ilBytes, offset);
+                offset += 4;
+
+                var branchBase = offset + caseCount * 4;
+                var targets = new int[caseCount];
+
+                for (var i = 0; i < caseCount; i++)
                 {
-                    var caseCount = BitConverter.ToInt32(ilBytes, offset);
+                    var delta = BitConverter.ToInt32(ilBytes, offset);
                     offset += 4;
-
-                    var branchBase = offset + caseCount * 4;
-                    var targets = new int[caseCount];
-
-                    for (var i = 0; i < caseCount; i++)
-                    {
-                        var delta = BitConverter.ToInt32(ilBytes, offset);
-                        offset += 4;
-                        targets[i] = branchBase + delta;
-                    }
-
-                    return targets;
+                    targets[i] = branchBase + delta;
                 }
+
+                return targets;
+            }
             case OperandType.InlineString:
-                {
-                    var metadataToken = BitConverter.ToInt32(ilBytes, offset);
-                    offset += 4;
-                    return TryResolve(() => method.Module.ResolveString(metadataToken));
-                }
+            {
+                var metadataToken = BitConverter.ToInt32(ilBytes, offset);
+                offset += 4;
+                return TryResolve(() => method.Module.ResolveString(metadataToken));
+            }
             case OperandType.InlineField:
-                {
-                    var metadataToken = BitConverter.ToInt32(ilBytes, offset);
-                    offset += 4;
-                    return TryResolve(() => method.Module.ResolveField(metadataToken));
-                }
+            {
+                var metadataToken = BitConverter.ToInt32(ilBytes, offset);
+                offset += 4;
+                return TryResolve(() => method.Module.ResolveField(metadataToken));
+            }
             case OperandType.InlineMethod:
-                {
-                    var metadataToken = BitConverter.ToInt32(ilBytes, offset);
-                    offset += 4;
-                    return TryResolve(() => method.Module.ResolveMethod(metadataToken));
-                }
+            {
+                var metadataToken = BitConverter.ToInt32(ilBytes, offset);
+                offset += 4;
+                return TryResolve(() => method.Module.ResolveMethod(metadataToken));
+            }
             case OperandType.InlineType:
-                {
-                    var metadataToken = BitConverter.ToInt32(ilBytes, offset);
-                    offset += 4;
-                    return TryResolve(() => method.Module.ResolveType(metadataToken));
-                }
+            {
+                var metadataToken = BitConverter.ToInt32(ilBytes, offset);
+                offset += 4;
+                return TryResolve(() => method.Module.ResolveType(metadataToken));
+            }
             case OperandType.InlineTok:
-                {
-                    var metadataToken = BitConverter.ToInt32(ilBytes, offset);
-                    offset += 4;
-                    return TryResolve(() => method.Module.ResolveMember(metadataToken));
-                }
+            {
+                var metadataToken = BitConverter.ToInt32(ilBytes, offset);
+                offset += 4;
+                return TryResolve(() => method.Module.ResolveMember(metadataToken));
+            }
             case OperandType.InlineSig:
-                {
-                    var metadataToken = BitConverter.ToInt32(ilBytes, offset);
-                    offset += 4;
-                    return metadataToken;
-                }
+            {
+                var metadataToken = BitConverter.ToInt32(ilBytes, offset);
+                offset += 4;
+                return metadataToken;
+            }
             default:
                 return null;
         }
     }
 
     private static T? TryResolve<T>(Func<T?> resolver)
-      where T : class
+        where T : class
     {
         try
         {

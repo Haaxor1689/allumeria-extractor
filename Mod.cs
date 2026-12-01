@@ -21,12 +21,14 @@ public sealed class Mod : IModEntrypoint
         var totalStopwatch = Stopwatch.StartNew();
 
         var assetsRoot = Path.Combine("res");
-        var outputAssetsRoot = Environment.GetEnvironmentVariable("EXPORTER_ASSETS_PATH") is { Length: > 0 } a
-          ? a
-          : Path.Combine("export", "assets");
-        var outputDataRoot = Environment.GetEnvironmentVariable("EXPORTER_DATA_PATH") is { Length: > 0 } d
-          ? d
-          : Path.Combine("export", "data");
+        var outputAssetsRoot = Environment.GetEnvironmentVariable("EXPORTER_ASSETS_PATH")
+            is { Length: > 0 } a
+            ? a
+            : Path.Combine("export", "assets");
+        var outputDataRoot = Environment.GetEnvironmentVariable("EXPORTER_DATA_PATH")
+            is { Length: > 0 } d
+            ? d
+            : Path.Combine("export", "data");
 
         Log("Starting exporter...");
         Log($"Output Assets: {outputAssetsRoot}");
@@ -37,87 +39,88 @@ public sealed class Mod : IModEntrypoint
 
         Log("[2/5] Parsing source data...");
         var items = ExporterUtils.RunWithProgress(
-          "Parsing items",
-          () => ItemParser.Parse(),
-          result => $"{result.Count} records"
+            "Parsing items",
+            () => ItemParser.Parse(),
+            result => $"{result.Count} records"
         );
         var catalogues = ExporterUtils.RunWithProgress(
-          "Parsing catalogues",
-          () => CatalogueParser.Parse(),
-          result => $"{result.Count} records"
+            "Parsing catalogues",
+            () => CatalogueParser.Parse(),
+            result => $"{result.Count} records"
         );
         var craftingRecipes = ExporterUtils.RunWithProgress(
-          "Parsing crafting recipes",
-          () => CraftingRecipeParser.Parse(),
-          result => $"{result.Count} records"
+            "Parsing crafting recipes",
+            () => CraftingRecipeParser.Parse(),
+            result => $"{result.Count} records"
         );
         var recipeAliases = ExporterUtils.RunWithProgress(
-          "Parsing recipe aliases",
-          () => RecipeAliasParser.Parse(),
-          result => $"{result.Count} records"
+            "Parsing recipe aliases",
+            () => RecipeAliasParser.Parse(),
+            result => $"{result.Count} records"
         );
         var entities = ExporterUtils.RunWithProgress(
-          "Parsing entities",
-          () => EntityParser.Parse(),
-          result => $"{result.Count} records"
+            "Parsing entities",
+            () => EntityParser.Parse(),
+            result => $"{result.Count} records"
         );
         var lootDescriptions = ExporterUtils.RunWithProgress(
-          "Parsing loot descriptions",
-          () => LootDescriptionParser.Parse(),
-          result => $"{result.Count} records"
+            "Parsing loot descriptions",
+            () => LootDescriptionParser.Parse(),
+            result => $"{result.Count} records"
         );
         var spawnEntries = ExporterUtils.RunWithProgress(
-          "Parsing spawn entries",
-          () => SpawnEntryParser.Parse(),
-          result => $"{result.Count} records"
+            "Parsing spawn entries",
+            () => SpawnEntryParser.Parse(),
+            result => $"{result.Count} records"
         );
         var effects = ExporterUtils.RunWithProgress(
-          "Parsing effects",
-          () => EffectParser.Parse(),
-          result => $"{result.Count} records"
+            "Parsing effects",
+            () => EffectParser.Parse(),
+            result => $"{result.Count} records"
         );
         var itemTags = ExporterUtils.RunWithProgress(
-          "Parsing item tags",
-          () => ItemTagParser.Parse(),
-          result => $"{result.Count} records"
+            "Parsing item tags",
+            () => ItemTagParser.Parse(),
+            result => $"{result.Count} records"
         );
         var blockMaterials = ExporterUtils.RunWithProgress(
-          "Parsing block materials",
-          () => BlockMaterialParser.Parse(),
-          result => $"{result.Count} records"
+            "Parsing block materials",
+            () => BlockMaterialParser.Parse(),
+            result => $"{result.Count} records"
         );
         var structureBuilders = ExporterUtils.RunWithProgress(
-          "Parsing structure builders",
-          () => StructureBuilderParser.Parse(),
-          result => $"{result.Count} records"
+            "Parsing structure builders",
+            () => StructureBuilderParser.Parse(),
+            result => $"{result.Count} records"
         );
         var blockModels = ExporterUtils.RunWithProgress(
-          "Parsing block models",
-          () => BlockModelParser.Parse(),
-          result => $"{result.Count} records"
+            "Parsing block models",
+            () => BlockModelParser.Parse(),
+            result => $"{result.Count} records"
         );
         var blocks = ExporterUtils.RunWithProgress(
-          "Parsing blocks",
-          () => BlockParser.Parse(),
-          result => $"{result.Count} blocks"
+            "Parsing blocks",
+            () => BlockParser.Parse(),
+            result => $"{result.Count} blocks"
         );
         var comfortRequirements = ExporterUtils.RunWithProgress(
-          "Parsing comfort requirements",
-          () => ComfortRequirementParser.Parse(),
-          result => $"{result.Count} records"
+            "Parsing comfort requirements",
+            () => ComfortRequirementParser.Parse(),
+            result => $"{result.Count} records"
         );
         var npcData = ExporterUtils.RunWithProgress(
-          "Parsing NPC data",
-          () => NPCDataParser.Parse(),
-          result => $"{result.Count} records"
+            "Parsing NPC data",
+            () => NPCDataParser.Parse(),
+            result => $"{result.Count} records"
         );
 
         BlockModelParser.Cleanup();
 
         Log("[3/5] Exporting textures...");
-        var uiTextureAtlas = new Dictionary<string, (int X, int Y, int Width, int Height, string Type)>(
-          StringComparer.Ordinal
-        )
+        var uiTextureAtlas = new Dictionary<
+            string,
+            (int X, int Y, int Width, int Height, string Type)
+        >(StringComparer.Ordinal)
         {
             ["btn"] = (0, 0, 16, 16, "ui"),
             ["btn_hover"] = (16, 0, 16, 16, "ui"),
@@ -215,7 +218,13 @@ public sealed class Mod : IModEntrypoint
                 continue;
 
             var effectTextureName = $"{effect.TextureX}x{effect.TextureY}";
-            uiTextureAtlas[effectTextureName] = (effect.TextureX.Value, effect.TextureY.Value, 16, 16, "effects");
+            uiTextureAtlas[effectTextureName] = (
+                effect.TextureX.Value,
+                effect.TextureY.Value,
+                16,
+                16,
+                "effects"
+            );
         }
 
         foreach (var itemTag in itemTags.Values)
@@ -224,7 +233,13 @@ public sealed class Mod : IModEntrypoint
                 continue;
 
             var tagTextureName = $"{itemTag.IconX}x{itemTag.IconY}";
-            uiTextureAtlas[tagTextureName] = (itemTag.IconX.Value, itemTag.IconY.Value, 8, 8, "item_tags");
+            uiTextureAtlas[tagTextureName] = (
+                itemTag.IconX.Value,
+                itemTag.IconY.Value,
+                8,
+                8,
+                "item_tags"
+            );
         }
 
         if (Directory.Exists(outputAssetsRoot))
@@ -236,47 +251,48 @@ public sealed class Mod : IModEntrypoint
         Directory.CreateDirectory(outputDataRoot);
 
         var copiedItemTextures = ExporterUtils.RunWithProgress(
-          "Converting item textures to WEBP",
-          () =>
-            TextureExportUtils.CopyTexturesById(
-              textureIds: ItemParser
-                .entries.Values.Select(entry => entry.Sprite)
-                .Where(sprite => !string.IsNullOrWhiteSpace(sprite))
-                .Select(sprite => sprite!)
-                .Distinct(StringComparer.OrdinalIgnoreCase)
-                .Concat(["missing"]),
-              sourceDirectory: Path.Combine(assetsRoot, "textures", "atlas", "items"),
-              destinationDirectory: Path.Combine(outputAssetsRoot, "items")
-            ),
-          result => $"{result} copied"
+            "Converting item textures to WEBP",
+            () =>
+                TextureExportUtils.CopyTexturesById(
+                    textureIds: ItemParser
+                        .entries.Values.Select(entry => entry.Sprite)
+                        .Where(sprite => !string.IsNullOrWhiteSpace(sprite))
+                        .Select(sprite => sprite!)
+                        .Distinct(StringComparer.OrdinalIgnoreCase)
+                        .Concat(["missing"]),
+                    sourceDirectory: Path.Combine(assetsRoot, "textures", "atlas", "items"),
+                    destinationDirectory: Path.Combine(outputAssetsRoot, "items")
+                ),
+            result => $"{result} copied"
         );
         var copiedBlockTextures = ExporterUtils.RunWithProgress(
-          "Converting block textures to WEBP",
-          () =>
-            TextureExportUtils.CopyTexturesById(
-              textureIds: BlockParser
-                .entries.Values.SelectMany(entry => entry.Textures ?? [])
-                .Distinct(StringComparer.OrdinalIgnoreCase),
-              sourceDirectory: Path.Combine(assetsRoot, "textures", "atlas", "blocks"),
-              destinationDirectory: Path.Combine(outputAssetsRoot, "blocks")
-            ),
-          result => $"{result} copied"
+            "Converting block textures to WEBP",
+            () =>
+                TextureExportUtils.CopyTexturesById(
+                    textureIds: BlockParser
+                        .entries.Values.SelectMany(entry => entry.Textures ?? [])
+                        .Distinct(StringComparer.OrdinalIgnoreCase),
+                    sourceDirectory: Path.Combine(assetsRoot, "textures", "atlas", "blocks"),
+                    destinationDirectory: Path.Combine(outputAssetsRoot, "blocks")
+                ),
+            result => $"{result} copied"
         );
         var slicedUiTextures = ExporterUtils.RunWithProgress(
-          "Slicing UI atlas textures to WEBP",
-          () =>
-            TextureExportUtils.SliceTextureAtlasToWebp(
-              sourcePath: Path.Combine(assetsRoot, "textures", "ui.png"),
-              destinationDirectory: Path.Combine(outputAssetsRoot),
-              regions: uiTextureAtlas
-            ),
-          result => $"{result} sliced"
+            "Slicing UI atlas textures to WEBP",
+            () =>
+                TextureExportUtils.SliceTextureAtlasToWebp(
+                    sourcePath: Path.Combine(assetsRoot, "textures", "ui.png"),
+                    destinationDirectory: Path.Combine(outputAssetsRoot),
+                    regions: uiTextureAtlas
+                ),
+            result => $"{result} sliced"
         );
 
         ExporterUtils.RunWithProgress(
-          "Exporting entity models and textures",
-          () => CopyEntityModelsAndTextures(assetsRoot, outputAssetsRoot, ExtractModelTextureIds()),
-          result => $"{result.models} models, {result.textures} textures"
+            "Exporting entity models and textures",
+            () =>
+                CopyEntityModelsAndTextures(assetsRoot, outputAssetsRoot, ExtractModelTextureIds()),
+            result => $"{result.models} models, {result.textures} textures"
         );
 
         var summary = new
@@ -303,97 +319,149 @@ public sealed class Mod : IModEntrypoint
         Log("[4/5] Parsing and writing translations...");
 
         var parsedTranslationsCount = ExporterUtils.RunWithProgress(
-          "Parsing translations",
-          () =>
-            ExporterUtils.ParseTranslationsToJson(
-              Path.Combine(assetsRoot, "translations", "en-AU", "keys.txt"),
-              Path.Combine(outputDataRoot, "translations.json")
-            ),
-          result => result.HasValue ? $"{result.Value} records" : "source not found"
+            "Parsing translations",
+            () =>
+                ExporterUtils.ParseTranslationsToJson(
+                    Path.Combine(assetsRoot, "translations", "en-AU", "keys.txt"),
+                    Path.Combine(outputDataRoot, "translations.json")
+                ),
+            result => result.HasValue ? $"{result.Value} records" : "source not found"
         );
 
         Log("[5/5] Writing JSON files...");
         ExporterUtils.NormalizeMissingSprites(
-          items.Values,
-          Path.Combine(assetsRoot, "textures", "atlas", "items"),
-          "missing"
+            items.Values,
+            Path.Combine(assetsRoot, "textures", "atlas", "items"),
+            "missing"
         );
         ExporterUtils.RunActionWithProgress(
-          "Writing items.json",
-          () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "items.json"), items.Values)
+            "Writing items.json",
+            () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "items.json"), items.Values)
         );
         ExporterUtils.RunActionWithProgress(
-          "Writing crafting_recipes.json",
-          () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "crafting_recipes.json"), craftingRecipes.Values)
+            "Writing crafting_recipes.json",
+            () =>
+                ExporterUtils.WriteJson(
+                    Path.Combine(outputDataRoot, "crafting_recipes.json"),
+                    craftingRecipes.Values
+                )
         );
         ExporterUtils.RunActionWithProgress(
-          "Writing catalogues.json",
-          () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "catalogues.json"), catalogues.Values)
+            "Writing catalogues.json",
+            () =>
+                ExporterUtils.WriteJson(
+                    Path.Combine(outputDataRoot, "catalogues.json"),
+                    catalogues.Values
+                )
         );
         ExporterUtils.RunActionWithProgress(
-          "Writing recipe_aliases.json",
-          () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "recipe_aliases.json"), recipeAliases.Values)
+            "Writing recipe_aliases.json",
+            () =>
+                ExporterUtils.WriteJson(
+                    Path.Combine(outputDataRoot, "recipe_aliases.json"),
+                    recipeAliases.Values
+                )
         );
         ExporterUtils.RunActionWithProgress(
-          "Writing blocks.json",
-          () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "blocks.json"), blocks.Values)
+            "Writing blocks.json",
+            () =>
+                ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "blocks.json"), blocks.Values)
         );
         ExporterUtils.RunActionWithProgress(
-          "Writing entities.json",
-          () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "entities.json"), entities.Values)
+            "Writing entities.json",
+            () =>
+                ExporterUtils.WriteJson(
+                    Path.Combine(outputDataRoot, "entities.json"),
+                    entities.Values
+                )
         );
         ExporterUtils.RunActionWithProgress(
-          "Writing loot_descriptions.json",
-          () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "loot_descriptions.json"), lootDescriptions.Values)
+            "Writing loot_descriptions.json",
+            () =>
+                ExporterUtils.WriteJson(
+                    Path.Combine(outputDataRoot, "loot_descriptions.json"),
+                    lootDescriptions.Values
+                )
         );
         ExporterUtils.RunActionWithProgress(
-          "Writing spawn_entries.json",
-          () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "spawn_entries.json"), spawnEntries.Values)
+            "Writing spawn_entries.json",
+            () =>
+                ExporterUtils.WriteJson(
+                    Path.Combine(outputDataRoot, "spawn_entries.json"),
+                    spawnEntries.Values
+                )
         );
         ExporterUtils.RunActionWithProgress(
-          "Writing effects.json",
-          () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "effects.json"), effects.Values)
+            "Writing effects.json",
+            () =>
+                ExporterUtils.WriteJson(
+                    Path.Combine(outputDataRoot, "effects.json"),
+                    effects.Values
+                )
         );
         ExporterUtils.RunActionWithProgress(
-          "Writing item_tags.json",
-          () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "item_tags.json"), itemTags.Values)
+            "Writing item_tags.json",
+            () =>
+                ExporterUtils.WriteJson(
+                    Path.Combine(outputDataRoot, "item_tags.json"),
+                    itemTags.Values
+                )
         );
         ExporterUtils.RunActionWithProgress(
-          "Writing block_materials.json",
-          () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "block_materials.json"), blockMaterials.Values)
+            "Writing block_materials.json",
+            () =>
+                ExporterUtils.WriteJson(
+                    Path.Combine(outputDataRoot, "block_materials.json"),
+                    blockMaterials.Values
+                )
         );
         ExporterUtils.RunActionWithProgress(
-          "Writing structure_builders.json",
-          () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "structure_builders.json"), structureBuilders.Values)
+            "Writing structure_builders.json",
+            () =>
+                ExporterUtils.WriteJson(
+                    Path.Combine(outputDataRoot, "structure_builders.json"),
+                    structureBuilders.Values
+                )
         );
         ExporterUtils.RunActionWithProgress(
-          "Writing block_models.json",
-          () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "block_models.json"), blockModels.Values)
+            "Writing block_models.json",
+            () =>
+                ExporterUtils.WriteJson(
+                    Path.Combine(outputDataRoot, "block_models.json"),
+                    blockModels.Values
+                )
         );
         ExporterUtils.RunActionWithProgress(
-          "Writing comfort_requirements.json",
-          () =>
-            ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "comfort_requirements.json"), comfortRequirements.Values)
+            "Writing comfort_requirements.json",
+            () =>
+                ExporterUtils.WriteJson(
+                    Path.Combine(outputDataRoot, "comfort_requirements.json"),
+                    comfortRequirements.Values
+                )
         );
         ExporterUtils.RunActionWithProgress(
-          "Writing npc_data.json",
-          () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "npc_data.json"), npcData.Values)
+            "Writing npc_data.json",
+            () =>
+                ExporterUtils.WriteJson(
+                    Path.Combine(outputDataRoot, "npc_data.json"),
+                    npcData.Values
+                )
         );
         ExporterUtils.RunActionWithProgress(
-          "Writing summary.json",
-          () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "summary.json"), summary)
+            "Writing summary.json",
+            () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "summary.json"), summary)
         );
 
         totalStopwatch.Stop();
 
         Log($"Export complete. Wrote JSON files to: {outputDataRoot}");
         Log(
-          $"Items: {items.Count}, Catalogues: {catalogues.Count}, CraftingRecipes: {craftingRecipes.Count}, RecipeAliases: {recipeAliases.Count}, Blocks: {blocks.Count}, Entities: {entities.Count}, LootDescriptions: {lootDescriptions.Count}, SpawnEntries: {spawnEntries.Count}, Effects: {effects.Count}, ItemTags: {itemTags.Count}, BlockMaterials: {blockMaterials.Count}, StructureBuilders: {structureBuilders.Count}, BlockModels: {blockModels.Count} ComfortRequirements: {comfortRequirements.Count}, NPCData: {npcData.Count}"
+            $"Items: {items.Count}, Catalogues: {catalogues.Count}, CraftingRecipes: {craftingRecipes.Count}, RecipeAliases: {recipeAliases.Count}, Blocks: {blocks.Count}, Entities: {entities.Count}, LootDescriptions: {lootDescriptions.Count}, SpawnEntries: {spawnEntries.Count}, Effects: {effects.Count}, ItemTags: {itemTags.Count}, BlockMaterials: {blockMaterials.Count}, StructureBuilders: {structureBuilders.Count}, BlockModels: {blockModels.Count} ComfortRequirements: {comfortRequirements.Count}, NPCData: {npcData.Count}"
         );
         Log($"Converted item textures to WEBP: {copiedItemTextures}");
         Log($"Converted block textures to WEBP: {copiedBlockTextures}");
         Log(
-          $"Sliced UI atlas textures to WEBP: {string.Join(", ", slicedUiTextures.Select(kv => $"{kv.Key}: {kv.Value}"))}"
+            $"Sliced UI atlas textures to WEBP: {string.Join(", ", slicedUiTextures.Select(kv => $"{kv.Key}: {kv.Value}"))}"
         );
         if (parsedTranslationsCount.HasValue)
             Log($"Parsed translations: {parsedTranslationsCount.Value}");
@@ -408,7 +476,10 @@ public sealed class Mod : IModEntrypoint
     {
         // Extract from entities
         foreach (var entity in EntityParser.entries.Values)
-            if (!string.IsNullOrWhiteSpace(entity.Model) && !string.IsNullOrWhiteSpace(entity.Texture))
+            if (
+                !string.IsNullOrWhiteSpace(entity.Model)
+                && !string.IsNullOrWhiteSpace(entity.Texture)
+            )
                 yield return (entity.Model, entity.Texture);
 
         // Extract from items
@@ -418,14 +489,17 @@ public sealed class Mod : IModEntrypoint
 
         // Extract from item projectiles
         foreach (var item in ItemParser.entries.Values)
-            if (!string.IsNullOrWhiteSpace(item.ProjectileModel) && !string.IsNullOrWhiteSpace(item.ProjectileTexture))
+            if (
+                !string.IsNullOrWhiteSpace(item.ProjectileModel)
+                && !string.IsNullOrWhiteSpace(item.ProjectileTexture)
+            )
                 yield return (item.ProjectileModel, item.ProjectileTexture);
     }
 
     static (int models, int textures) CopyEntityModelsAndTextures(
-      string assetsRoot,
-      string outputAssetsRoot,
-      IEnumerable<(string model, string texture)> assetIds
+        string assetsRoot,
+        string outputAssetsRoot,
+        IEnumerable<(string model, string texture)> assetIds
     )
     {
         var modelsCopied = 0;
@@ -493,18 +567,18 @@ public sealed class Mod : IModEntrypoint
 
         // Try different possible locations for texture files
         string[] possiblePaths = folder is not null
-          ?
-          [
-            // Standard location: textures/entity/creature.png
-            Path.Combine(assetsRoot, "textures", folder, filename + ".png"),
-        // Atlas location: textures/atlas/items/basketball.png
-        Path.Combine(assetsRoot, "textures", "atlas", folder, filename + ".png"),
-          ]
-          :
-          [
-            // No subfolder: texture lives directly in textures/
-            Path.Combine(assetsRoot, "textures", filename + ".png"),
-          ];
+            ?
+            [
+                // Standard location: textures/entity/creature.png
+                Path.Combine(assetsRoot, "textures", folder, filename + ".png"),
+                // Atlas location: textures/atlas/items/basketball.png
+                Path.Combine(assetsRoot, "textures", "atlas", folder, filename + ".png"),
+            ]
+            :
+            [
+                // No subfolder: texture lives directly in textures/
+                Path.Combine(assetsRoot, "textures", filename + ".png"),
+            ];
 
         string? sourceFile = null;
         foreach (var path in possiblePaths)
@@ -523,12 +597,12 @@ public sealed class Mod : IModEntrypoint
         {
             // Determine output folder based on source location
             var outputDir = folder is not null
-              ? (
-                sourceFile.Contains("atlas")
-                  ? Path.Combine(outputAssetsRoot, "textures", "atlas", folder)
-                  : Path.Combine(outputAssetsRoot, "textures", folder)
-              )
-              : Path.Combine(outputAssetsRoot, "textures");
+                ? (
+                    sourceFile.Contains("atlas")
+                        ? Path.Combine(outputAssetsRoot, "textures", "atlas", folder)
+                        : Path.Combine(outputAssetsRoot, "textures", folder)
+                )
+                : Path.Combine(outputAssetsRoot, "textures");
 
             Directory.CreateDirectory(outputDir);
 
