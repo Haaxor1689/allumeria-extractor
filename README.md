@@ -58,4 +58,4 @@ Asset outputs (under your `--out-assets` directory):
 
 - refactor asset exporting to use in-game textures and translations
 - refactor export shape to match the datapacks mod
-- implement exporting for Atmosphere, WorldBiome, BlockEntity, Fluid, StructureBuilder, PlayerPermission, InputChannel, ItemCategory, IPacket, ParticleBehaviour, SettingsCategory, SettingsEntry, Achievement, GuideTask, FishBehaviour
+- implement exporting for Atmosphere, WorldBiome, BlockEntity, FluidModel, StructureBuilder, PlayerPermission, InputChannel, ItemCategory, IPacket, ParticleBehaviour, SettingsCategory, SettingsEntry, Achievement, GuideTask, FishBehaviour

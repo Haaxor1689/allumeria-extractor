@@ -113,7 +113,7 @@ internal class BlockEntry : Dictionary<string, object?>
             || block.mapColourEstimate[1] != 0
             || block.mapColourEstimate[2] != 255
         )
-            this["mapColour"] = block.mapColourEstimate.Select(b => (int)b).ToArray()[0..3];
+            this["mapColour"] = block.mapColourEstimate.Select(b => (int)b);
 
         if (
             block.emitsLight

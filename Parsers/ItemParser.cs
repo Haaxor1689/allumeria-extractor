@@ -93,11 +93,8 @@ internal class ItemEntry : Dictionary<string, object?>
         if (item.rarity != 0)
             this["rarity"] = item.rarity;
 
-        if (
-            item.fluid != null
-            && Reflection.GetPrivate<string>(item.fluid, "strID", out var fluidId)
-        )
-            this["fluid"] = fluidId;
+        if (item.fluid != null)
+            this["fluid"] = item.fluid.strID;
 
         var tags = BuildTagDictionary(item);
         if (tags.Count > 0)

@@ -43,6 +43,11 @@ public sealed class Mod : IModEntrypoint
             () => ItemParser.Parse(),
             result => $"{result.Count} records"
         );
+        var fluids = ExporterUtils.RunWithProgress(
+            "Parsing fluids",
+            () => FluidParser.Parse(),
+            result => $"{result.Count} records"
+        );
         var catalogues = ExporterUtils.RunWithProgress(
             "Parsing catalogues",
             () => CatalogueParser.Parse(),
@@ -309,6 +314,7 @@ public sealed class Mod : IModEntrypoint
             spawnEntryCount = spawnEntries.Count,
             effectCount = effects.Count,
             itemTagCount = itemTags.Count,
+            fluidCount = fluids.Count,
             blockMaterialCount = blockMaterials.Count,
             structureBuilderCount = structureBuilders.Count,
             blockModelCount = blockModels.Count,
@@ -337,6 +343,10 @@ public sealed class Mod : IModEntrypoint
         ExporterUtils.RunActionWithProgress(
             "Writing items.json",
             () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "items.json"), items.Values)
+        );
+        ExporterUtils.RunActionWithProgress(
+            "Writing fluids.json",
+            () => ExporterUtils.WriteJson(Path.Combine(outputDataRoot, "fluids.json"), fluids.Values)
         );
         ExporterUtils.RunActionWithProgress(
             "Writing crafting_recipes.json",
@@ -456,7 +466,7 @@ public sealed class Mod : IModEntrypoint
 
         Log($"Export complete. Wrote JSON files to: {outputDataRoot}");
         Log(
-            $"Items: {items.Count}, Catalogues: {catalogues.Count}, CraftingRecipes: {craftingRecipes.Count}, RecipeAliases: {recipeAliases.Count}, Blocks: {blocks.Count}, Entities: {entities.Count}, LootDescriptions: {lootDescriptions.Count}, SpawnEntries: {spawnEntries.Count}, Effects: {effects.Count}, ItemTags: {itemTags.Count}, BlockMaterials: {blockMaterials.Count}, StructureBuilders: {structureBuilders.Count}, BlockModels: {blockModels.Count} ComfortRequirements: {comfortRequirements.Count}, NPCData: {npcData.Count}"
+            $"Items: {items.Count}, Fluids: {fluids.Count}, Catalogues: {catalogues.Count}, CraftingRecipes: {craftingRecipes.Count}, RecipeAliases: {recipeAliases.Count}, Blocks: {blocks.Count}, Entities: {entities.Count}, LootDescriptions: {lootDescriptions.Count}, SpawnEntries: {spawnEntries.Count}, Effects: {effects.Count}, ItemTags: {itemTags.Count}, BlockMaterials: {blockMaterials.Count}, StructureBuilders: {structureBuilders.Count}, BlockModels: {blockModels.Count} ComfortRequirements: {comfortRequirements.Count}, NPCData: {npcData.Count}"
         );
         Log($"Converted item textures to WEBP: {copiedItemTextures}");
         Log($"Converted block textures to WEBP: {copiedBlockTextures}");
