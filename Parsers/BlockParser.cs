@@ -77,7 +77,9 @@ internal class BlockEntry : Dictionary<string, object?>
             this["paintedTextures"] = block.paintedTextureStrings;
 
         if (block is BlockCraftingStation blockCraftingStation)
-            this["craftingStation"] = blockCraftingStation.craftingStation.strID;
+            this["craftingStations"] = blockCraftingStation
+                .craftingStations.Select(cs => cs.strID)
+                .ToArray();
 
         BlockModelParser.entries.TryGetValue(block.model, out var blockModelEntry);
         if (blockModelEntry != null)
